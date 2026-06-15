@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ranim Ben Cheikh — Portfolio</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: #000;
+        color: #fff;
+        font-family: "Inter", system-ui, sans-serif;
+        overflow-x: hidden;
+      }
+      canvas#bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.2rem 2.5rem;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .logo {
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        color: #fff;
+        text-decoration: none;
+      }
+      .logo span {
+        color: #818cf8;
+      }
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+      .nav-links a {
+        font-size: 12px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.4);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: #fff;
+      }
+      .nav-social {
+        display: flex;
+        gap: 0.6rem;
+      }
+      .soc-sm {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 15px;
+        text-decoration: none;
+        transition: all 0.2s;
+      }
+      .soc-sm:hover {
+        border-color: rgba(129, 140, 248, 0.5);
+        color: #818cf8;
+        background: rgba(99, 102, 241, 0.08);
+      }
+
+      .hero {
+        position: relative;
+        z-index: 10;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 7rem 2rem 4rem;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: rgba(129, 140, 248, 0.9);
+        border: 1px solid rgba(129, 140, 248, 0.25);
+        padding: 0.4rem 1.1rem;
+        border-radius: 20px;
+        margin-bottom: 2rem;
+        background: rgba(99, 102, 241, 0.08);
+      }
+      .dot-pulse {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #818cf8;
+        animation: pulseAnim 1.8s ease-in-out infinite;
+        flex-shrink: 0;
+      }
+      @keyframes pulseAnim {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.3;
+          transform: scale(0.6);
+        }
+      }
+      .hero-name {
+        font-size: clamp(2.8rem, 8vw, 6rem);
+        font-weight: 900;
+        letter-spacing: -3px;
+        line-height: 0.95;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(
+          180deg,
+          #ffffff 0%,
+          rgba(255, 255, 255, 0.35) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .hero-role {
+        font-size: clamp(1rem, 2.5vw, 1.4rem);
+        font-weight: 400;
+        letter-spacing: -0.3px;
+        color: rgba(255, 255, 255, 0.35);
+        margin-bottom: 1.8rem;
+      }
+      .hero-role em {
+        font-style: normal;
+        background: linear-gradient(135deg, #818cf8, #c084fc);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-weight: 600;
+      }
+      .hero-bio {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.4);
+        max-width: 520px;
+        line-height: 1.85;
+        margin-bottom: 2.5rem;
+      }
+      .hero-btns {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .btn-glow {
+        padding: 0.7rem 1.8rem;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        letter-spacing: 0.3px;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .btn-glow:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
+      }
+      .btn-outline {
+        padding: 0.7rem 1.8rem;
+        border-radius: 8px;
+        background: transparent;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 13px;
+        font-weight: 600;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        cursor: pointer;
+        letter-spacing: 0.3px;
+        transition: all 0.2s;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .btn-outline:hover {
+        border-color: rgba(255, 255, 255, 0.4);
+        color: #fff;
+      }
+      .scroll-hint {
+        position: absolute;
+        bottom: 2.5rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        opacity: 0.3;
+      }
+      .scroll-hint span {
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .scroll-line {
+        width: 1px;
+        height: 40px;
+        background: linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.8),
+          transparent
+        );
+        animation: scrollAnim 1.8s ease-in-out infinite;
+      }
+      @keyframes scrollAnim {
+        0% {
+          transform: scaleY(0);
+          transform-origin: top;
+        }
+        50% {
+          transform: scaleY(1);
+          transform-origin: top;
+        }
+        51% {
+          transform: scaleY(1);
+          transform-origin: bottom;
+        }
+        100% {
+          transform: scaleY(0);
+          transform-origin: bottom;
+        }
+      }
+
+      .section {
+        position: relative;
+        z-index: 10;
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 5rem 2rem;
+      }
+      .sec-label {
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #6366f1;
+        margin-bottom: 0.6rem;
+        font-weight: 600;
+      }
+      .sec-title {
+        font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+        font-weight: 800;
+        letter-spacing: -1px;
+        color: #fff;
+        margin-bottom: 0.5rem;
+      }
+      .sec-sub {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.3);
+        margin-bottom: 3rem;
+        line-height: 1.7;
+      }
+
+      .projects-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .proj-card {
+        background: rgba(255, 255, 255, 0.025);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 16px;
+        overflow: hidden;
+        transition:
+          border-color 0.25s,
+          transform 0.25s;
+        position: relative;
+      }
+      .proj-card:hover {
+        border-color: rgba(99, 102, 241, 0.4);
+        transform: translateY(-3px);
+      }
+      .proj-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at var(--mx, 50%) var(--my, 0%),
+          rgba(99, 102, 241, 0.06),
+          transparent 60%
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .proj-card:hover::before {
+        opacity: 1;
+      }
+      .proj-inner {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        gap: 0;
+      }
+      .proj-content {
+        padding: 2rem;
+      }
+      .proj-header {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+      }
+      .proj-num {
+        font-size: 10px;
+        letter-spacing: 2px;
+        color: rgba(255, 255, 255, 0.18);
+        font-weight: 700;
+      }
+      .proj-type {
+        font-size: 10px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #818cf8;
+        background: rgba(99, 102, 241, 0.12);
+        border: 1px solid rgba(99, 102, 241, 0.2);
+        padding: 0.2rem 0.6rem;
+        border-radius: 4px;
+        font-weight: 600;
+      }
+      .proj-title {
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        margin-bottom: 0.75rem;
+        color: #fff;
+        line-height: 1.3;
+      }
+      .proj-desc {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.4);
+        line-height: 1.75;
+        margin-bottom: 1.2rem;
+      }
+      .proj-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        margin-bottom: 1.5rem;
+      }
+      .stack-tag {
+        font-size: 11px;
+        padding: 0.22rem 0.65rem;
+        border-radius: 5px;
+        background: rgba(99, 102, 241, 0.1);
+        color: #818cf8;
+        border: 1px solid rgba(99, 102, 241, 0.2);
+        font-weight: 500;
+      }
+      .proj-links {
+        display: flex;
+        gap: 0.6rem;
+      }
+      .link-btn {
+        font-size: 12px;
+        padding: 0.45rem 1rem;
+        border-radius: 7px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        text-decoration: none;
+        transition: all 0.2s;
+      }
+      .link-github {
+        background: rgba(255, 255, 255, 0.05);
+        color: rgba(255, 255, 255, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .link-github:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.25);
+      }
+      .link-demo {
+        background: rgba(99, 102, 241, 0.15);
+        color: #818cf8;
+        border: 1px solid rgba(99, 102, 241, 0.25);
+        cursor: default;
+      }
+
+      .proj-demo {
+        background: rgba(255, 255, 255, 0.02);
+        border-left: 1px solid rgba(255, 255, 255, 0.06);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        padding: 1.5rem;
+        min-height: 220px;
+        position: relative;
+        overflow: hidden;
+      }
+      .demo-screen {
+        width: 100%;
+        height: 160px;
+        border-radius: 10px;
+        background: linear-gradient(
+          135deg,
+          rgba(99, 102, 241, 0.08),
+          rgba(139, 92, 246, 0.05)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .demo-screen::before {
+        content: "";
+        position: absolute;
+        top: -30%;
+        left: -30%;
+        width: 160%;
+        height: 160%;
+        background: radial-gradient(
+          ellipse,
+          rgba(99, 102, 241, 0.06) 0%,
+          transparent 70%
+        );
+        animation: rotateBg 8s linear infinite;
+      }
+      @keyframes rotateBg {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .demo-icon {
+        font-size: 28px;
+        opacity: 0.4;
+        position: relative;
+        z-index: 1;
+      }
+      .demo-label {
+        font-size: 11px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.2);
+        font-weight: 600;
+        position: relative;
+        z-index: 1;
+      }
+      .demo-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 26px;
+        background: rgba(255, 255, 255, 0.03);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        display: flex;
+        align-items: center;
+        padding: 0 10px;
+        gap: 5px;
+      }
+      .demo-dots {
+        display: flex;
+        gap: 5px;
+      }
+      .demo-dots span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+
+      /* === PLACEHOLDER IMAGE — remplace src par ton screenshot === */
+      .proj-screenshot {
+        width: 100%;
+        height: 160px;
+        border-radius: 10px;
+        object-fit: cover;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        display: block;
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 0.5rem;
+      }
+      .sk-item {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 8px;
+        padding: 0.7rem 1rem;
+        font-size: 12px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.5);
+        text-align: center;
+        transition: all 0.2s;
+        cursor: default;
+      }
+      .sk-item:hover {
+        background: rgba(99, 102, 241, 0.1);
+        border-color: rgba(129, 140, 248, 0.3);
+        color: #c4b5fd;
+      }
+
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        margin-top: 2.5rem;
+      }
+      .stat-box {
+        background: #000;
+        padding: 1.75rem;
+        text-align: center;
+      }
+      .stat-num {
+        font-size: 2.2rem;
+        font-weight: 900;
+        letter-spacing: -2px;
+        background: linear-gradient(135deg, #818cf8, #c084fc);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .stat-label {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.25);
+        margin-top: 0.35rem;
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .about-box {
+        background: #000;
+        padding: 1.5rem 1.75rem;
+      }
+      .about-box-label {
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.2);
+        margin-bottom: 0.4rem;
+        font-weight: 600;
+      }
+      .about-box-val {
+        font-size: 14px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.75);
+      }
+      .about-box-val.accent {
+        color: #818cf8;
+      }
+
+      .contact-wrap {
+        position: relative;
+        z-index: 10;
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 0 2rem 6rem;
+      }
+      .contact-card {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 20px;
+        padding: 3rem 2.5rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .contact-card::before {
+        content: "";
+        position: absolute;
+        top: -100px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(
+          circle,
+          rgba(99, 102, 241, 0.1),
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .contact-card h2 {
+        font-size: clamp(1.6rem, 4vw, 2.4rem);
+        font-weight: 800;
+        letter-spacing: -1px;
+        margin-bottom: 0.75rem;
+      }
+      .contact-card p {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.35);
+        margin-bottom: 2rem;
+        line-height: 1.7;
+      }
+      .social-row {
+        display: flex;
+        justify-content: center;
+        gap: 0.75rem;
+        margin-top: 1.75rem;
+      }
+      .soc-btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 19px;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-decoration: none;
+      }
+      .soc-btn:hover {
+        border-color: rgba(129, 140, 248, 0.5);
+        color: #818cf8;
+        background: rgba(99, 102, 241, 0.1);
+      }
+
+      footer {
+        position: relative;
+        z-index: 10;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 1.5rem 2.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      footer p {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.18);
+        letter-spacing: 0.5px;
+      }
+
+      @media (max-width: 700px) {
+        .proj-inner {
+          grid-template-columns: 1fr;
+        }
+        .proj-demo {
+          display: none;
+        }
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+        .stats-row {
+          grid-template-columns: 1fr;
+        }
+        nav .nav-links {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="bg"></canvas>
+
+    <nav>
+      <a href="#" class="logo">Ranim<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-social">
+        <a
+          href="https://github.com/Ranim0208"
+          target="_blank"
+          class="soc-sm"
+          title="GitHub"
+          ><i class="ti ti-brand-github"></i
+        ></a>
+        <a href="mailto:ranimbc.2002@gmail.com" class="soc-sm" title="Email"
+          ><i class="ti ti-mail"></i
+        ></a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-badge">
+        <span class="dot-pulse"></span>Disponible — Stage & Alternance
+      </div>
+      <div class="hero-name">Ranim<br />Ben Cheikh</div>
+      <div class="hero-role">
+        Étudiante ingénieure · <em>Génie Logiciel</em>
+      </div>
+      <p class="hero-bio">
+        Étudiante en 3e année du cycle ingénieur en génie logiciel, titulaire
+        d'une licence en informatique de gestion. Passionnée par le
+        développement logiciel, les systèmes d'information et l'analyse des
+        données.
+      </p>
+      <div class="hero-btns">
+        <a href="#projets" class="btn-glow">✦ Voir mes projets</a>
+        <!-- Remplace # par le chemin vers ton CV PDF -->
+        <a href="cv-ranim.pdf" class="btn-outline" download>↓ Télécharger CV</a>
+      </div>
+      <div class="scroll-hint">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <div class="section" id="projets">
+      <div class="sec-label">Travaux réalisés</div>
+      <div class="sec-title">Mes projets</div>
+      <div class="sec-sub">
+        Projets académiques et personnels — code disponible sur GitHub,
+        screenshots à intégrer.
+      </div>
+      <div class="projects-list">
+        <!-- PROJET 1 -->
+        <div class="proj-card">
+          <div class="proj-inner">
+            <div class="proj-content">
+              <div class="proj-header">
+                <span class="proj-num">01</span>
+                <span class="proj-type">Web App · Santé</span>
+              </div>
+              <div class="proj-title">Plateforme médicale d'entreprise</div>
+              <div class="proj-desc">
+                Application web permettant au service médical de centraliser les
+                informations médicales des employés dans un environnement
+                sécurisé. Gestion des dossiers, suivi des consultations et accès
+                contrôlé par rôles.
+              </div>
+              <div class="proj-stack">
+                <span class="stack-tag">Angular</span>
+                <span class="stack-tag">Spring Boot</span>
+                <span class="stack-tag">Java</span>
+                <span class="stack-tag">MySQL</span>
+              </div>
+              <div class="proj-links">
+                <!-- Remplace # par le lien direct vers le repo -->
+                <a
+                  href="https://github.com/Ranim0208"
+                  target="_blank"
+                  class="link-btn link-github"
+                  ><i class="ti ti-brand-github"></i> GitHub</a
+                >
+                <span class="link-btn link-demo"
+                  ><i class="ti ti-player-play"></i> Démo bientôt</span
+                >
+              </div>
+            </div>
+            <div class="proj-demo">
+              <!-- OPTION A : screenshot → remplace src -->
+              <!-- <img src="screenshots/projet1.png" alt="Plateforme médicale" class="proj-screenshot"/> -->
+              <!-- OPTION B : placeholder animé (actif par défaut) -->
+              <div class="demo-screen">
+                <div class="demo-bar">
+                  <div class="demo-dots">
+                    <span style="background: #ff5f57"></span
+                    ><span style="background: #febc2e"></span
+                    ><span style="background: #28c840"></span>
+                  </div>
+                </div>
+                <div class="demo-icon">🏥</div>
+                <div class="demo-label">Plateforme Médicale</div>
+              </div>
+              <div
+                style="
+                  font-size: 10px;
+                  color: rgba(255, 255, 255, 0.18);
+                  letter-spacing: 1px;
+                  text-transform: uppercase;
+                "
+              >
+                Screenshots à venir
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJET 2 -->
+        <div class="proj-card">
+          <div class="proj-inner">
+            <div class="proj-content">
+              <div class="proj-header">
+                <span class="proj-num">02</span>
+                <span class="proj-type">Web App · IA & OCR</span>
+              </div>
+              <div class="proj-title">Gestion intelligente des factures</div>
+              <div class="proj-desc">
+                Application web de numérisation, d'analyse et de gestion des
+                factures. Grâce à l'intégration d'un module OCR (Tesseract), les
+                informations sont automatiquement extraites et enregistrées en
+                base de données — zéro saisie manuelle.
+              </div>
+              <div class="proj-stack">
+                <span class="stack-tag">Angular</span>
+                <span class="stack-tag">Spring Boot</span>
+                <span class="stack-tag">Tesseract OCR</span>
+                <span class="stack-tag">Java</span>
+              </div>
+              <div class="proj-links">
+                <a
+                  href="https://github.com/Ranim0208"
+                  target="_blank"
+                  class="link-btn link-github"
+                  ><i class="ti ti-brand-github"></i> GitHub</a
+                >
+                <span class="link-btn link-demo"
+                  ><i class="ti ti-player-play"></i> Démo bientôt</span
+                >
+              </div>
+            </div>
+            <div class="proj-demo">
+              <!-- <img src="screenshots/projet2.png" alt="Gestion factures OCR" class="proj-screenshot"/> -->
+              <div class="demo-screen">
+                <div class="demo-bar">
+                  <div class="demo-dots">
+                    <span style="background: #ff5f57"></span
+                    ><span style="background: #febc2e"></span
+                    ><span style="background: #28c840"></span>
+                  </div>
+                </div>
+                <div class="demo-icon">🧾</div>
+                <div class="demo-label">OCR · Factures</div>
+              </div>
+              <div
+                style="
+                  font-size: 10px;
+                  color: rgba(255, 255, 255, 0.18);
+                  letter-spacing: 1px;
+                  text-transform: uppercase;
+                "
+              >
+                Screenshots à venir
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJET 3 -->
+        <div class="proj-card">
+          <div class="proj-inner">
+            <div class="proj-content">
+              <div class="proj-header">
+                <span class="proj-num">03</span>
+                <span class="proj-type">Mobile & Web · Temps réel</span>
+              </div>
+              <div class="proj-title">TACIR — Notifications push & mobile</div>
+              <div class="proj-desc">
+                Développement de l'application mobile et du système de
+                notifications push de la plateforme TACIR. Notifications temps
+                réel (web + mobile), scheduler de rappels personnalisés et
+                synchronisation cross-platform via Firebase FCM.
+              </div>
+              <div class="proj-stack">
+                <span class="stack-tag">Flutter</span>
+                <span class="stack-tag">Next.js</span>
+                <span class="stack-tag">Node.js</span>
+                <span class="stack-tag">MongoDB</span>
+                <span class="stack-tag">Firebase FCM</span>
+              </div>
+              <div class="proj-links">
+                <a
+                  href="https://github.com/Ranim0208"
+                  target="_blank"
+                  class="link-btn link-github"
+                  ><i class="ti ti-brand-github"></i> GitHub</a
+                >
+                <span class="link-btn link-demo"
+                  ><i class="ti ti-player-play"></i> Démo bientôt</span
+                >
+              </div>
+            </div>
+            <div class="proj-demo">
+              <!-- <img src="screenshots/projet3.png" alt="TACIR mobile" class="proj-screenshot"/> -->
+              <div class="demo-screen">
+                <div class="demo-bar">
+                  <div class="demo-dots">
+                    <span style="background: #ff5f57"></span
+                    ><span style="background: #febc2e"></span
+                    ><span style="background: #28c840"></span>
+                  </div>
+                </div>
+                <div class="demo-icon">📱</div>
+                <div class="demo-label">TACIR · Mobile</div>
+              </div>
+              <div
+                style="
+                  font-size: 10px;
+                  color: rgba(255, 255, 255, 0.18);
+                  letter-spacing: 1px;
+                  text-transform: uppercase;
+                "
+              >
+                Screenshots à venir
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="section" id="skills" style="padding-top: 0">
+      <div class="sec-label">Compétences</div>
+      <div class="sec-title">Mon stack technique</div>
+      <div class="sec-sub">
+        Technologies maîtrisées à travers mes projets académiques et personnels.
+      </div>
+      <div class="skills-grid">
+        <div class="sk-item">Angular</div>
+        <div class="sk-item">Spring Boot</div>
+        <div class="sk-item">Java</div>
+        <div class="sk-item">Node.js</div>
+        <div class="sk-item">Next.js</div>
+        <div class="sk-item">Flutter</div>
+        <div class="sk-item">Firebase</div>
+        <div class="sk-item">MongoDB</div>
+        <div class="sk-item">MySQL</div>
+        <div class="sk-item">Tesseract OCR</div>
+        <div class="sk-item">Git / GitHub</div>
+        <div class="sk-item">REST API</div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Projets réalisés</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">3e</div>
+          <div class="stat-label">Année ingénieur</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Technologies</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="section" style="padding-top: 0">
+      <div class="sec-label">À propos</div>
+      <div class="sec-title">Qui suis-je ?</div>
+      <div class="about-grid">
+        <div class="about-box">
+          <div class="about-box-label">Localisation</div>
+          <div class="about-box-val">Tunis, Tunisie 🇹🇳</div>
+        </div>
+        <div class="about-box">
+          <div class="about-box-label">Formation</div>
+          <div class="about-box-val">Cycle ingénieur · Génie Logiciel</div>
+        </div>
+        <div class="about-box">
+          <div class="about-box-label">Diplôme précédent</div>
+          <div class="about-box-val">Licence · Informatique de gestion</div>
+        </div>
+        <div class="about-box">
+          <div class="about-box-label">Statut</div>
+          <div class="about-box-val accent">
+            Disponible — Stage / Alternance ✦
+          </div>
+        </div>
+        <div class="about-box" style="grid-column: 1/-1">
+          <div class="about-box-label">Intérêts</div>
+          <div class="about-box-val">
+            Développement logiciel · Systèmes d'information · Analyse de données
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="contact-wrap" id="contact">
+      <div class="contact-card">
+        <div class="sec-label" style="margin-bottom: 0.6rem">Contact</div>
+        <h2>Travaillons<br />ensemble.</h2>
+        <p>
+          À la recherche d'un stage ou d'une alternance.<br />Je réponds sous
+          24h à chaque message.
+        </p>
+        <a href="mailto:ranimbc.2002@gmail.com" class="btn-glow"
+          >✦ ranimbc.2002@gmail.com</a
+        >
+        <div class="social-row">
+          <a
+            href="https://github.com/Ranim0208"
+            target="_blank"
+            class="soc-btn"
+            title="GitHub"
+            ><i class="ti ti-brand-github"></i
+          ></a>
+          <a href="mailto:ranimbc.2002@gmail.com" class="soc-btn" title="Email"
+            ><i class="ti ti-mail"></i
+          ></a>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2025 Ranim Ben Cheikh</p>
+      <p>Tunis, Tunisie · Génie Logiciel</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+      const canvas = document.getElementById("bg");
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: true,
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(
+        70,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        1000,
+      );
+      camera.position.z = 5;
+
+      // Stars
+      const starGeo = new THREE.BufferGeometry();
+      const starCount = 2500;
+      const pos = new Float32Array(starCount * 3);
+      for (let i = 0; i < starCount; i++) {
+        pos[i * 3] = (Math.random() - 0.5) * 140;
+        pos[i * 3 + 1] = (Math.random() - 0.5) * 140;
+        pos[i * 3 + 2] = (Math.random() - 0.5) * 140;
+      }
+      starGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      scene.add(
+        new THREE.Points(
+          starGeo,
+          new THREE.PointsMaterial({
+            color: 0xffffff,
+            size: 0.07,
+            transparent: true,
+            opacity: 0.65,
+            sizeAttenuation: true,
+          }),
+        ),
+      );
+
+      // Torus knot
+      const tk = new THREE.Mesh(
+        new THREE.TorusKnotGeometry(1.5, 0.3, 180, 32),
+        new THREE.MeshStandardMaterial({
+          color: 0x6366f1,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.15,
+        }),
+      );
+      tk.position.set(4, 0.5, -2);
+      scene.add(tk);
+
+      // Icosahedron
+      const ic = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(1.1, 1),
+        new THREE.MeshStandardMaterial({
+          color: 0x8b5cf6,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.12,
+        }),
+      );
+      ic.position.set(-4.5, 1.5, -3);
+      scene.add(ic);
+
+      // Octahedron
+      const oc = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.8, 0),
+        new THREE.MeshStandardMaterial({
+          color: 0xc084fc,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.1,
+        }),
+      );
+      oc.position.set(2, -2.5, -1);
+      scene.add(oc);
+
+      scene.add(new THREE.AmbientLight(0x6366f1, 0.5));
+      const dl = new THREE.DirectionalLight(0x8b5cf6, 1.5);
+      dl.position.set(5, 5, 5);
+      scene.add(dl);
+
+      let mx = 0,
+        my = 0;
+      document.addEventListener("mousemove", (e) => {
+        mx = (e.clientX / window.innerWidth - 0.5) * 2;
+        my = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+
+      document.querySelectorAll(".proj-card").forEach((c) => {
+        c.addEventListener("mousemove", (e) => {
+          const r = c.getBoundingClientRect();
+          c.style.setProperty(
+            "--mx",
+            ((e.clientX - r.left) / r.width) * 100 + "%",
+          );
+          c.style.setProperty(
+            "--my",
+            ((e.clientY - r.top) / r.height) * 100 + "%",
+          );
+        });
+      });
+
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      let t = 0;
+      (function animate() {
+        requestAnimationFrame(animate);
+        t += 0.004;
+        tk.rotation.x = t * 0.35;
+        tk.rotation.y = t * 0.55;
+        ic.rotation.x = t * 0.25;
+        ic.rotation.z = t * 0.45;
+        oc.rotation.y = t * 0.6;
+        oc.rotation.x = t * 0.3;
+        camera.position.x += (mx * 0.5 - camera.position.x) * 0.04;
+        camera.position.y += (-my * 0.35 - camera.position.y) * 0.04;
+        camera.lookAt(0, 0, 0);
+        renderer.render(scene, camera);
+      })();
+    </script>
+  </body>
+</html>
