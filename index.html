@@ -1000,6 +1000,38 @@
         background: #fff;
       }
 
+
+      .grp {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+      .grp + .feat {
+        border-top: 0;
+      }
+      .grp h3 {
+        font-family: var(--display);
+        font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        background: var(--ink);
+        color: var(--paper);
+        padding: 0.35rem 1rem;
+        border-radius: 999px;
+      }
+      .grp small {
+        font-family: var(--mono);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--muted);
+      }
+      .feat + .grp {
+        margin-top: 3.5rem;
+      }
+
       /* OTHER PROJECTS */
       .sub-title {
         font-family: var(--mono);
@@ -1385,69 +1417,17 @@
     <!-- PROJETS -->
     <section id="projets" class="wrap">
       <div class="sec-head">
-        <h2>Projets</h2>
+        <h2>Stages &amp; projets</h2>
         <small>06 réalisations</small>
       </div>
 
       <!-- 01 URBAN AI -->
+      <div class="grp"><h3>Stages</h3><small>03 expériences en entreprise</small></div>
+
       <article class="feat rv">
         <div>
           <div class="meta">
             <span class="num">01</span>
-            <span class="pill hot">Nouveau</span>
-            <span class="pill">Mobile · Web · IA</span>
-          </div>
-          <h3>URBAN AI — signaler la ville, l'IA fait le reste</h3>
-          <p>
-            Plateforme de signalement des problèmes urbains pour les
-            municipalités tunisiennes. Le citoyen prend une simple photo : l'IA
-            détecte le problème, le catégorise et le localise, sans formulaire
-            ni compte. Projet réalisé en binôme.
-          </p>
-          <ul>
-            <li>
-              Application mobile Flutter pour les citoyens, dashboard web
-              Angular pour les municipalités
-            </li>
-            <li>
-              Détection de routes dégradées et de déchets par YOLO (modèles
-              pré-entraînés), analyse OpenCV des rues sombres
-            </li>
-            <li>
-              API FastAPI avec PostgreSQL + PostGIS pour la géolocalisation
-            </li>
-          </ul>
-          <div class="tags">
-            <span>Flutter</span><span>Angular</span><span>FastAPI</span
-            ><span>PostgreSQL</span><span>PostGIS</span><span>YOLO</span
-            ><span>OpenCV</span><span>Python</span>
-          </div>
-          <span class="note"
-            ><i class="ti ti-lock"></i> Code disponible sur demande</span
-          >
-        </div>
-        <div class="feat-art art-urban" role="img" aria-label="Illustration : détection d'anomalies urbaines sur une carte">
-          <div class="city"></div>
-          <div class="road r1"></div>
-          <div class="road r2"></div>
-          <div class="det d1"><span>route dégradée</span></div>
-          <div class="det d2"><span>déchets</span></div>
-          <div class="det d3"><span>rue sombre</span></div>
-          <div class="urban-card">
-            <div>
-              <b>Signalement détecté</b>
-              Position GPS · catégorie automatique
-            </div>
-            <em>→ Municipalité</em>
-          </div>
-        </div>
-      </article>
-
-      <!-- 02 TRANSTU -->
-      <article class="feat flip rv">
-        <div>
-          <div class="meta">
-            <span class="num">02</span>
             <span class="pill hot">Stage</span>
             <span class="pill">Mobile · Spring Boot</span>
           </div>
@@ -1509,7 +1489,146 @@
         </div>
       </article>
 
-      <div class="sub-title">Projets précédents</div>
+      <article class="feat flip rv">
+        <div>
+          <div class="meta">
+            <span class="num">02</span>
+            <span class="pill">Web App · IA &amp; OCR</span>
+          </div>
+          <h3>Gestion intelligente des factures</h3>
+          <p>Application web de numérisation, d'analyse et de gestion des factures : zéro saisie manuelle.</p>
+          <ul>
+              <li>Module OCR (Tesseract) qui extrait automatiquement les informations des factures</li>
+              <li>Enregistrement des données extraites en base de données</li>
+              <li>Interface Angular, backend Spring Boot</li>
+          </ul>
+          <div class="tags"><span>Angular</span><span>Spring Boot</span><span>Tesseract OCR</span><span>Java</span></div>
+          <a class="btn btn-line" href="https://github.com/Ranim0208" target="_blank" rel="noopener"
+            ><i class="ti ti-brand-github"></i> Voir sur GitHub</a
+          >
+        </div>
+        <div class="feat-art art-invoice" role="img" aria-label="Illustration : facture analysée par OCR">
+          <div class="doc">
+            <h6>Facture</h6>
+            <i class="ln"></i><i class="ln s"></i><i class="ln"></i><i class="ln"></i><i class="ln s"></i><i class="ln"></i><i class="ln"></i><i class="ln s"></i><i class="ln"></i><i class="ln"></i>
+            <div class="scan"></div>
+          </div>
+          <div class="fields">
+            <span>fournisseur</span> ✓<br /><span>date</span> ✓<br /><span>montant</span> ✓<br />→ base de données
+          </div>
+        </div>
+      </article>
+
+      <article class="feat rv">
+        <div>
+          <div class="meta">
+            <span class="num">03</span>
+            <span class="pill">Web App · Santé</span>
+          </div>
+          <h3>Plateforme médicale d'entreprise</h3>
+          <p>Application web qui permet au service médical de centraliser les informations médicales des employés dans un environnement sécurisé.</p>
+          <ul>
+              <li>Gestion des dossiers et suivi des consultations</li>
+              <li>Accès contrôlé par rôles</li>
+              <li>Interface Angular, backend Spring Boot, base MySQL</li>
+          </ul>
+          <div class="tags"><span>Angular</span><span>Spring Boot</span><span>Java</span><span>MySQL</span></div>
+          <a class="btn btn-line" href="https://github.com/Ranim0208" target="_blank" rel="noopener"
+            ><i class="ti ti-brand-github"></i> Voir sur GitHub</a
+          >
+        </div>
+        <div class="feat-art art-med" role="img" aria-label="Illustration : liste de dossiers médicaux avec accès par rôle">
+          <div class="dash">
+            <div class="dash-top"><span>Dossiers médicaux</span><span class="role">Accès par rôle</span></div>
+            <div class="rec"><span class="av"></span><div class="bars"><i></i><i></i></div><i class="ti ti-lock lock"></i></div>
+            <div class="rec"><span class="av"></span><div class="bars"><i></i><i></i></div><i class="ti ti-lock lock"></i></div>
+            <div class="rec"><span class="av"></span><div class="bars"><i></i><i></i></div><i class="ti ti-lock lock"></i></div>
+            <div class="rec"><span class="av"></span><div class="bars"><i></i><i></i></div><i class="ti ti-lock lock"></i></div>
+          </div>
+        </div>
+      </article>
+
+      <div class="grp"><h3>Projets personnels &amp; académiques</h3><small>03 projets</small></div>
+
+      <article class="feat rv">
+        <div>
+          <div class="meta">
+            <span class="num">01</span>
+            <span class="pill hot">Nouveau</span>
+            <span class="pill">Mobile · Web · IA</span>
+          </div>
+          <h3>URBAN AI — signaler la ville, l'IA fait le reste</h3>
+          <p>
+            Plateforme de signalement des problèmes urbains pour les
+            municipalités tunisiennes. Le citoyen prend une simple photo : l'IA
+            détecte le problème, le catégorise et le localise, sans formulaire
+            ni compte. Projet réalisé en binôme.
+          </p>
+          <ul>
+            <li>
+              Application mobile Flutter pour les citoyens, dashboard web
+              Angular pour les municipalités
+            </li>
+            <li>
+              Détection de routes dégradées et de déchets par YOLO (modèles
+              pré-entraînés), analyse OpenCV des rues sombres
+            </li>
+            <li>
+              API FastAPI avec PostgreSQL + PostGIS pour la géolocalisation
+            </li>
+          </ul>
+          <div class="tags">
+            <span>Flutter</span><span>Angular</span><span>FastAPI</span
+            ><span>PostgreSQL</span><span>PostGIS</span><span>YOLO</span
+            ><span>OpenCV</span><span>Python</span>
+          </div>
+          <span class="note"
+            ><i class="ti ti-lock"></i> Code disponible sur demande</span
+          >
+        </div>
+        <div class="feat-art art-urban" role="img" aria-label="Illustration : détection d'anomalies urbaines sur une carte">
+          <div class="city"></div>
+          <div class="road r1"></div>
+          <div class="road r2"></div>
+          <div class="det d1"><span>route dégradée</span></div>
+          <div class="det d2"><span>déchets</span></div>
+          <div class="det d3"><span>rue sombre</span></div>
+          <div class="urban-card">
+            <div>
+              <b>Signalement détecté</b>
+              Position GPS · catégorie automatique
+            </div>
+            <em>→ Municipalité</em>
+          </div>
+        </div>
+      </article>
+
+      <article class="feat flip rv">
+        <div>
+          <div class="meta">
+            <span class="num">02</span>
+            <span class="pill">Mobile · Web · Temps réel</span>
+          </div>
+          <h3>TACIR — notifications push &amp; mobile</h3>
+          <p>Développement de l'application mobile et du système de notifications push de la plateforme TACIR, avec des notifications en temps réel sur le web et le mobile.</p>
+          <ul>
+              <li>Application mobile Flutter et interface web Next.js</li>
+              <li>Scheduler de rappels personnalisés</li>
+              <li>Synchronisation cross-platform via Firebase FCM, backend Node.js et MongoDB</li>
+          </ul>
+          <div class="tags"><span>Flutter</span><span>Next.js</span><span>Node.js</span><span>MongoDB</span><span>Firebase FCM</span></div>
+          <a class="btn btn-line" href="https://github.com/Ranim0208" target="_blank" rel="noopener"
+            ><i class="ti ti-brand-github"></i> Voir sur GitHub</a
+          >
+        </div>
+        <div class="feat-art art-tacir" role="img" aria-label="Illustration : notifications push web et mobile">
+          <div class="stack">
+            <div class="notif"><span class="ic"><i class="ti ti-bell-ringing"></i></span><div><b>Rappel personnalisé</b><small>Notification push mobile</small></div><time>maintenant</time></div>
+            <div class="notif web"><span class="ic"><i class="ti ti-browser"></i></span><div><b>Nouvelle notification</b><small>Synchronisée sur le web</small></div><time>il y a 1 min</time></div>
+            <div class="notif"><span class="ic"><i class="ti ti-clock"></i></span><div><b>Rappel programmé</b><small>Envoyé par le scheduler</small></div><time>08:00</time></div>
+          </div>
+        </div>
+      </article>
 
       <article class="feat rv">
         <div>
@@ -1554,90 +1673,7 @@
         </div>
       </article>
 
-      <article class="feat flip rv">
-        <div>
-          <div class="meta">
-            <span class="num">04</span>
-            <span class="pill">Mobile · Web · Temps réel</span>
-          </div>
-          <h3>TACIR — notifications push &amp; mobile</h3>
-          <p>Développement de l'application mobile et du système de notifications push de la plateforme TACIR, avec des notifications en temps réel sur le web et le mobile.</p>
-          <ul>
-              <li>Application mobile Flutter et interface web Next.js</li>
-              <li>Scheduler de rappels personnalisés</li>
-              <li>Synchronisation cross-platform via Firebase FCM, backend Node.js et MongoDB</li>
-          </ul>
-          <div class="tags"><span>Flutter</span><span>Next.js</span><span>Node.js</span><span>MongoDB</span><span>Firebase FCM</span></div>
-          <a class="btn btn-line" href="https://github.com/Ranim0208" target="_blank" rel="noopener"
-            ><i class="ti ti-brand-github"></i> Voir sur GitHub</a
-          >
-        </div>
-        <div class="feat-art art-tacir" role="img" aria-label="Illustration : notifications push web et mobile">
-          <div class="stack">
-            <div class="notif"><span class="ic"><i class="ti ti-bell-ringing"></i></span><div><b>Rappel personnalisé</b><small>Notification push mobile</small></div><time>maintenant</time></div>
-            <div class="notif web"><span class="ic"><i class="ti ti-browser"></i></span><div><b>Nouvelle notification</b><small>Synchronisée sur le web</small></div><time>il y a 1 min</time></div>
-            <div class="notif"><span class="ic"><i class="ti ti-clock"></i></span><div><b>Rappel programmé</b><small>Envoyé par le scheduler</small></div><time>08:00</time></div>
-          </div>
-        </div>
-      </article>
-      <article class="feat rv">
-        <div>
-          <div class="meta">
-            <span class="num">05</span>
-            <span class="pill">Web App · IA &amp; OCR</span>
-          </div>
-          <h3>Gestion intelligente des factures</h3>
-          <p>Application web de numérisation, d'analyse et de gestion des factures : zéro saisie manuelle.</p>
-          <ul>
-              <li>Module OCR (Tesseract) qui extrait automatiquement les informations des factures</li>
-              <li>Enregistrement des données extraites en base de données</li>
-              <li>Interface Angular, backend Spring Boot</li>
-          </ul>
-          <div class="tags"><span>Angular</span><span>Spring Boot</span><span>Tesseract OCR</span><span>Java</span></div>
-          <a class="btn btn-line" href="https://github.com/Ranim0208" target="_blank" rel="noopener"
-            ><i class="ti ti-brand-github"></i> Voir sur GitHub</a
-          >
-        </div>
-        <div class="feat-art art-invoice" role="img" aria-label="Illustration : facture analysée par OCR">
-          <div class="doc">
-            <h6>Facture</h6>
-            <i class="ln"></i><i class="ln s"></i><i class="ln"></i><i class="ln"></i><i class="ln s"></i><i class="ln"></i><i class="ln"></i><i class="ln s"></i><i class="ln"></i><i class="ln"></i>
-            <div class="scan"></div>
-          </div>
-          <div class="fields">
-            <span>fournisseur</span> ✓<br /><span>date</span> ✓<br /><span>montant</span> ✓<br />→ base de données
-          </div>
-        </div>
-      </article>
-      <article class="feat flip rv">
-        <div>
-          <div class="meta">
-            <span class="num">06</span>
-            <span class="pill">Web App · Santé</span>
-          </div>
-          <h3>Plateforme médicale d'entreprise</h3>
-          <p>Application web qui permet au service médical de centraliser les informations médicales des employés dans un environnement sécurisé.</p>
-          <ul>
-              <li>Gestion des dossiers et suivi des consultations</li>
-              <li>Accès contrôlé par rôles</li>
-              <li>Interface Angular, backend Spring Boot, base MySQL</li>
-          </ul>
-          <div class="tags"><span>Angular</span><span>Spring Boot</span><span>Java</span><span>MySQL</span></div>
-          <a class="btn btn-line" href="https://github.com/Ranim0208" target="_blank" rel="noopener"
-            ><i class="ti ti-brand-github"></i> Voir sur GitHub</a
-          >
-        </div>
-        <div class="feat-art art-med" role="img" aria-label="Illustration : liste de dossiers médicaux avec accès par rôle">
-          <div class="dash">
-            <div class="dash-top"><span>Dossiers médicaux</span><span class="role">Accès par rôle</span></div>
-            <div class="rec"><span class="av"></span><div class="bars"><i></i><i></i></div><i class="ti ti-lock lock"></i></div>
-            <div class="rec"><span class="av"></span><div class="bars"><i></i><i></i></div><i class="ti ti-lock lock"></i></div>
-            <div class="rec"><span class="av"></span><div class="bars"><i></i><i></i></div><i class="ti ti-lock lock"></i></div>
-            <div class="rec"><span class="av"></span><div class="bars"><i></i><i></i></div><i class="ti ti-lock lock"></i></div>
-          </div>
-        </div>
-      </article>
-        </section>
+</section>
 
     <!-- COMPÉTENCES -->
     <section id="skills" class="wrap">
