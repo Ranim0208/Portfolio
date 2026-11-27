@@ -668,6 +668,338 @@
         white-space: nowrap;
       }
 
+
+      /* ART: anciens projets */
+      .art-tacir {
+        background: linear-gradient(160deg, #24366b, #0f1a3d);
+      }
+      .art-invoice {
+        background: linear-gradient(160deg, #ff8a4c, #ff5a1f);
+      }
+      .art-med {
+        background: linear-gradient(160deg, #0f5c63, #0a3a40);
+      }
+      .stack {
+        width: 78%;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      .notif {
+        display: flex;
+        gap: 0.8rem;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.95);
+        color: #14130f;
+        border-radius: 16px;
+        padding: 0.85rem 1rem;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+        animation: floaty 5s ease-in-out infinite;
+      }
+      .notif:nth-child(2) {
+        margin-left: 1.6rem;
+        animation-delay: 1.2s;
+      }
+      .notif:nth-child(3) {
+        margin-left: 0.6rem;
+        animation-delay: 2.4s;
+      }
+      @keyframes floaty {
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+      .notif .ic {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: #ff5a1f;
+        color: #fff;
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+      .notif.web .ic {
+        background: #24366b;
+      }
+      .notif b {
+        display: block;
+        font-family: var(--display);
+        font-size: 14px;
+        letter-spacing: -0.01em;
+      }
+      .notif small {
+        font-size: 11.5px;
+        color: #6a665a;
+      }
+      .notif time {
+        margin-left: auto;
+        font-family: var(--mono);
+        font-size: 10px;
+        color: #8a8a80;
+      }
+      .doc {
+        width: 220px;
+        background: #fff;
+        border-radius: 8px;
+        padding: 1.2rem;
+        box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25);
+        position: relative;
+        overflow: hidden;
+        transform: rotate(-3deg);
+        color: #14130f;
+      }
+      .doc h6 {
+        font-family: var(--display);
+        font-size: 15px;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.7rem;
+      }
+      .doc i.ln {
+        display: block;
+        height: 6px;
+        border-radius: 3px;
+        background: #e3dfd3;
+        margin-bottom: 0.55rem;
+      }
+      .doc i.ln.s {
+        width: 60%;
+      }
+      .doc .scan {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: #ff5a1f;
+        box-shadow: 0 0 14px 4px rgba(255, 90, 31, 0.55);
+        animation: scan 3.2s ease-in-out infinite;
+      }
+      @keyframes scan {
+        0%,
+        100% {
+          top: 8%;
+        }
+        50% {
+          top: 92%;
+        }
+      }
+      .fields {
+        position: absolute;
+        right: 1.4rem;
+        bottom: 1.4rem;
+        background: #14130f;
+        color: #f4f1ea;
+        border-radius: 14px;
+        padding: 0.9rem 1.1rem;
+        font-family: var(--mono);
+        font-size: 11px;
+        line-height: 1.8;
+        box-shadow: 0 16px 34px rgba(0, 0, 0, 0.35);
+      }
+      .fields span {
+        color: #ffb08a;
+      }
+      .dash {
+        width: 80%;
+        background: #f6f4ee;
+        border-radius: 18px;
+        padding: 1.1rem;
+        box-shadow: 0 26px 50px rgba(0, 0, 0, 0.3);
+        color: #14130f;
+      }
+      .dash-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.9rem;
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 15px;
+        letter-spacing: -0.02em;
+      }
+      .role {
+        font-family: var(--mono);
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        background: #0f5c63;
+        color: #fff;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+      }
+      .rec {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        padding: 0.6rem 0;
+        border-top: 1px solid rgba(20, 19, 15, 0.1);
+      }
+      .rec .av {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #bfe3e0;
+        flex-shrink: 0;
+      }
+      .rec .bars {
+        flex: 1;
+      }
+      .rec .bars i {
+        display: block;
+        height: 6px;
+        border-radius: 3px;
+        background: #dcd8cb;
+        margin: 4px 0;
+      }
+      .rec .bars i:first-child {
+        width: 55%;
+        background: #b5b0a0;
+      }
+      .rec .lock {
+        font-size: 15px;
+        color: #0f5c63;
+      }
+
+
+      .art-smart {
+        background: linear-gradient(160deg, #2a3350, #131a2e);
+      }
+      .sg {
+        width: 82%;
+        background: #f6f4ee;
+        border-radius: 20px;
+        padding: 1rem 1.1rem 1.1rem;
+        box-shadow: 0 26px 50px rgba(0, 0, 0, 0.4);
+        color: #14130f;
+      }
+      .sg-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 15px;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.8rem;
+      }
+      .sg-ok {
+        font-family: var(--mono);
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        font-weight: 500;
+        color: #1f7a45;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .sg-ok::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #1f9d55;
+        animation: ping 2s infinite;
+      }
+      .sg-tiles {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6rem;
+      }
+      .sg-tile {
+        background: #fff;
+        border: 1px solid rgba(20, 19, 15, 0.08);
+        border-radius: 12px;
+        padding: 0.6rem 0.7rem;
+        font-family: var(--mono);
+        font-size: 9.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: #6a665a;
+      }
+      .sg-tile b {
+        display: block;
+        font-family: var(--display);
+        font-size: 24px;
+        letter-spacing: -0.03em;
+        color: #14130f;
+        text-transform: none;
+      }
+      .sg-chart {
+        margin: 0.7rem 0;
+        background: #fff;
+        border: 1px solid rgba(20, 19, 15, 0.08);
+        border-radius: 12px;
+        padding: 0.4rem 0.5rem 0.2rem;
+      }
+      .sg-chart svg {
+        display: block;
+        width: 100%;
+        height: 58px;
+      }
+      .sg-chart small {
+        font-family: var(--mono);
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: #8a8a80;
+      }
+      .sg-row {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        background: #fff;
+        border: 1px solid rgba(20, 19, 15, 0.08);
+        border-radius: 12px;
+        padding: 0.55rem 0.7rem;
+        font-size: 12px;
+        margin-bottom: 0.5rem;
+      }
+      .sg-row:last-child {
+        margin-bottom: 0;
+      }
+      .sg-row .th {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #8a93ad, #3b4668);
+        flex-shrink: 0;
+      }
+      .sg-row b {
+        display: block;
+        font-family: var(--display);
+        font-size: 13px;
+      }
+      .sg-row small {
+        color: #6a665a;
+        font-size: 10.5px;
+      }
+      .sg-row time {
+        margin-left: auto;
+        font-family: var(--mono);
+        font-size: 10px;
+        color: #8a8a80;
+      }
+      .sg-tog {
+        margin-left: auto;
+        width: 36px;
+        height: 20px;
+        border-radius: 999px;
+        background: #cfcabb;
+        position: relative;
+      }
+      .sg-tog::after {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #fff;
+      }
+
       /* OTHER PROJECTS */
       .sub-title {
         font-family: var(--mono);
@@ -1042,11 +1374,11 @@
         <span>Flutter</span><span>Spring Boot</span><span>Angular</span
         ><span>FastAPI</span><span>Next.js</span><span>Node.js</span
         ><span>PostgreSQL · PostGIS</span><span>YOLO · OpenCV</span
-        ><span>Firebase FCM</span><span>Docker</span>
+        ><span>Firebase FCM</span><span>ESP32 · IoT</span><span>Docker</span>
         <span>Flutter</span><span>Spring Boot</span><span>Angular</span
         ><span>FastAPI</span><span>Next.js</span><span>Node.js</span
         ><span>PostgreSQL · PostGIS</span><span>YOLO · OpenCV</span
-        ><span>Firebase FCM</span><span>Docker</span>
+        ><span>Firebase FCM</span><span>ESP32 · IoT</span><span>Docker</span>
       </div>
     </div>
 
@@ -1054,7 +1386,7 @@
     <section id="projets" class="wrap">
       <div class="sec-head">
         <h2>Projets</h2>
-        <small>05 réalisations</small>
+        <small>06 réalisations</small>
       </div>
 
       <!-- 01 URBAN AI -->
@@ -1179,78 +1511,133 @@
 
       <div class="sub-title">Projets précédents</div>
 
-      <div class="row-proj rv">
-        <span class="num">03</span>
+      <article class="feat rv">
         <div>
-          <h4>TACIR — Notifications push &amp; mobile</h4>
+          <div class="meta">
+            <span class="num">03</span>
+            <span class="pill">Mobile · IoT</span>
+          </div>
+          <h3>SmartGuard — surveillance connectée IoT</h3>
+          <p>
+            Système de surveillance connecté : un ESP32-CAM photographie les
+            mouvements détectés, un ESP32 mesure l'environnement, et
+            l'application Flutter affiche tout en temps réel via Firebase.
+          </p>
+          <ul>
+            <li>Tableau de bord, galerie des photos prises lors des détections, graphique température et humidité sur 24 h, contrôle du buzzer</li>
+            <li>Historique des alertes avec suppression par glissement</li>
+            <li>Notifications push Firebase Cloud Messaging envoyées par l'ESP32 à chaque détection</li>
+          </ul>
           <div class="tags">
-            <span>Flutter</span><span>Next.js</span><span>Node.js</span
-            ><span>MongoDB</span><span>Firebase FCM</span>
+            <span>Flutter</span><span>ESP32</span><span>ESP32-CAM</span><span>Firebase</span><span>FCM</span><span>IoT</span>
+          </div>
+          <a class="btn btn-line" href="https://github.com/Ranim0208" target="_blank" rel="noopener"
+            ><i class="ti ti-brand-github"></i> Voir sur GitHub</a
+          >
+        </div>
+        <div class="feat-art art-smart" role="img" aria-label="Illustration : tableau de bord SmartGuard">
+          <div class="sg">
+            <div class="sg-top"><span>SmartGuard</span><span class="sg-ok">Sécurisé</span></div>
+            <div class="sg-tiles">
+              <div class="sg-tile">Température<b>25,4 °C</b></div>
+              <div class="sg-tile">Humidité<b>58 %</b></div>
+            </div>
+            <div class="sg-chart">
+              <svg viewBox="0 0 200 58" preserveAspectRatio="none" aria-hidden="true">
+                <polyline fill="none" stroke="#ff5a1f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="0,40 18,36 36,38 54,30 72,26 90,28 108,20 126,24 144,16 162,22 180,14 200,18"/>
+              </svg>
+              <small>Température · 24 h</small>
+            </div>
+            <div class="sg-row"><span class="th"></span><div><b>Mouvement détecté</b><small>Photo capturée par l'ESP32-CAM</small></div><time>14:25</time></div>
+            <div class="sg-row"><div><b>Buzzer</b></div><span class="sg-tog"></span></div>
           </div>
         </div>
-        <p>
-          Application mobile et système de notifications push de la plateforme
-          TACIR : notifications temps réel (web + mobile), scheduler de rappels
-          personnalisés et synchronisation cross-platform via Firebase FCM.
-        </p>
-        <a
-          class="gh"
-          href="https://github.com/Ranim0208"
-          target="_blank"
-          rel="noopener"
-          aria-label="GitHub"
-          ><i class="ti ti-brand-github"></i
-        ></a>
-      </div>
+      </article>
 
-      <div class="row-proj rv">
-        <span class="num">04</span>
+      <article class="feat flip rv">
         <div>
-          <h4>Gestion intelligente des factures</h4>
-          <div class="tags">
-            <span>Angular</span><span>Spring Boot</span
-            ><span>Tesseract OCR</span><span>Java</span>
+          <div class="meta">
+            <span class="num">04</span>
+            <span class="pill">Mobile · Web · Temps réel</span>
+          </div>
+          <h3>TACIR — notifications push &amp; mobile</h3>
+          <p>Développement de l'application mobile et du système de notifications push de la plateforme TACIR, avec des notifications en temps réel sur le web et le mobile.</p>
+          <ul>
+              <li>Application mobile Flutter et interface web Next.js</li>
+              <li>Scheduler de rappels personnalisés</li>
+              <li>Synchronisation cross-platform via Firebase FCM, backend Node.js et MongoDB</li>
+          </ul>
+          <div class="tags"><span>Flutter</span><span>Next.js</span><span>Node.js</span><span>MongoDB</span><span>Firebase FCM</span></div>
+          <a class="btn btn-line" href="https://github.com/Ranim0208" target="_blank" rel="noopener"
+            ><i class="ti ti-brand-github"></i> Voir sur GitHub</a
+          >
+        </div>
+        <div class="feat-art art-tacir" role="img" aria-label="Illustration : notifications push web et mobile">
+          <div class="stack">
+            <div class="notif"><span class="ic"><i class="ti ti-bell-ringing"></i></span><div><b>Rappel personnalisé</b><small>Notification push mobile</small></div><time>maintenant</time></div>
+            <div class="notif web"><span class="ic"><i class="ti ti-browser"></i></span><div><b>Nouvelle notification</b><small>Synchronisée sur le web</small></div><time>il y a 1 min</time></div>
+            <div class="notif"><span class="ic"><i class="ti ti-clock"></i></span><div><b>Rappel programmé</b><small>Envoyé par le scheduler</small></div><time>08:00</time></div>
           </div>
         </div>
-        <p>
-          Numérisation, analyse et gestion des factures : un module OCR
-          (Tesseract) extrait automatiquement les informations et les
-          enregistre en base de données, sans saisie manuelle.
-        </p>
-        <a
-          class="gh"
-          href="https://github.com/Ranim0208"
-          target="_blank"
-          rel="noopener"
-          aria-label="GitHub"
-          ><i class="ti ti-brand-github"></i
-        ></a>
-      </div>
-
-      <div class="row-proj rv">
-        <span class="num">05</span>
+      </article>
+      <article class="feat rv">
         <div>
-          <h4>Plateforme médicale d'entreprise</h4>
-          <div class="tags">
-            <span>Angular</span><span>Spring Boot</span><span>Java</span
-            ><span>MySQL</span>
+          <div class="meta">
+            <span class="num">05</span>
+            <span class="pill">Web App · IA &amp; OCR</span>
+          </div>
+          <h3>Gestion intelligente des factures</h3>
+          <p>Application web de numérisation, d'analyse et de gestion des factures : zéro saisie manuelle.</p>
+          <ul>
+              <li>Module OCR (Tesseract) qui extrait automatiquement les informations des factures</li>
+              <li>Enregistrement des données extraites en base de données</li>
+              <li>Interface Angular, backend Spring Boot</li>
+          </ul>
+          <div class="tags"><span>Angular</span><span>Spring Boot</span><span>Tesseract OCR</span><span>Java</span></div>
+          <a class="btn btn-line" href="https://github.com/Ranim0208" target="_blank" rel="noopener"
+            ><i class="ti ti-brand-github"></i> Voir sur GitHub</a
+          >
+        </div>
+        <div class="feat-art art-invoice" role="img" aria-label="Illustration : facture analysée par OCR">
+          <div class="doc">
+            <h6>Facture</h6>
+            <i class="ln"></i><i class="ln s"></i><i class="ln"></i><i class="ln"></i><i class="ln s"></i><i class="ln"></i><i class="ln"></i><i class="ln s"></i><i class="ln"></i><i class="ln"></i>
+            <div class="scan"></div>
+          </div>
+          <div class="fields">
+            <span>fournisseur</span> ✓<br /><span>date</span> ✓<br /><span>montant</span> ✓<br />→ base de données
           </div>
         </div>
-        <p>
-          Application web qui centralise les informations médicales des
-          employés dans un environnement sécurisé : dossiers, suivi des
-          consultations et accès contrôlé par rôles.
-        </p>
-        <a
-          class="gh"
-          href="https://github.com/Ranim0208"
-          target="_blank"
-          rel="noopener"
-          aria-label="GitHub"
-          ><i class="ti ti-brand-github"></i
-        ></a>
-      </div>
-    </section>
+      </article>
+      <article class="feat flip rv">
+        <div>
+          <div class="meta">
+            <span class="num">06</span>
+            <span class="pill">Web App · Santé</span>
+          </div>
+          <h3>Plateforme médicale d'entreprise</h3>
+          <p>Application web qui permet au service médical de centraliser les informations médicales des employés dans un environnement sécurisé.</p>
+          <ul>
+              <li>Gestion des dossiers et suivi des consultations</li>
+              <li>Accès contrôlé par rôles</li>
+              <li>Interface Angular, backend Spring Boot, base MySQL</li>
+          </ul>
+          <div class="tags"><span>Angular</span><span>Spring Boot</span><span>Java</span><span>MySQL</span></div>
+          <a class="btn btn-line" href="https://github.com/Ranim0208" target="_blank" rel="noopener"
+            ><i class="ti ti-brand-github"></i> Voir sur GitHub</a
+          >
+        </div>
+        <div class="feat-art art-med" role="img" aria-label="Illustration : liste de dossiers médicaux avec accès par rôle">
+          <div class="dash">
+            <div class="dash-top"><span>Dossiers médicaux</span><span class="role">Accès par rôle</span></div>
+            <div class="rec"><span class="av"></span><div class="bars"><i></i><i></i></div><i class="ti ti-lock lock"></i></div>
+            <div class="rec"><span class="av"></span><div class="bars"><i></i><i></i></div><i class="ti ti-lock lock"></i></div>
+            <div class="rec"><span class="av"></span><div class="bars"><i></i><i></i></div><i class="ti ti-lock lock"></i></div>
+            <div class="rec"><span class="av"></span><div class="bars"><i></i><i></i></div><i class="ti ti-lock lock"></i></div>
+          </div>
+        </div>
+      </article>
+        </section>
 
     <!-- COMPÉTENCES -->
     <section id="skills" class="wrap">
@@ -1303,13 +1690,13 @@
           <i class="ti ti-brand-docker"></i>
           <h5>Outils</h5>
           <div class="tags">
-            <span>Docker</span><span>Git / GitHub</span><span>Scrum</span>
+            <span>Docker</span><span>Git / GitHub</span><span>Scrum</span><span>ESP32 · IoT</span>
           </div>
         </div>
       </div>
 
       <div class="stats rv">
-        <div class="stat"><b>5</b><span>Projets réalisés</span></div>
+        <div class="stat"><b>6</b><span>Projets réalisés</span></div>
         <div class="stat"><b>3e</b><span>Année ingénieur</span></div>
         <div class="stat"><b>15+</b><span>Technologies</span></div>
       </div>
